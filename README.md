@@ -36,7 +36,7 @@ flowchart TD
     A["Contractor emails an invoice<br/>approval request"] --> B["Gmail rule labels the message"]
     B --> C["Email hook sends the labelled request<br/>and starts a Claude session"]
     C --> D["<b>Jira (MCP)</b><br/>hours worked, regular or on-call"]
-    C --> E["<b>Revolut People (browser session)</b><br/>days worked and days off"]
+    C --> E["<b>Revolut People (browser token + Python script)</b><br/>days worked and days off"]
     C --> F["<b>Jira Service Management (MCP)</b><br/>days on the on-call rota"]
     D --> G
     E --> G
@@ -44,7 +44,7 @@ flowchart TD
     G["Calculate the amount from the invoice<br/>hourly rate and on-call multipliers,<br/>then check hours, days and total<br/>against the retrieved records"]
     G --> H{"Discrepancy?"}
     H -->|yes| I["Raise for manual intervention<br/>and pause automated approval"]
-    H -->|no| J["<b>Jira (MCP)</b><br/>write "approved" for the approver's tier<br/>on the invoicing ticket and move it on"]
+    H -->|no| J["<b>Jira (MCP)</b><br/>write #quot;approved#quot; for the approver's tier<br/>on the invoicing ticket and move it on"]
     J --> K["Line management approves<br/>at the next tier"]
 
     classDef human fill:#fff4d6,stroke:#b8860b,color:#000
