@@ -4,7 +4,7 @@ An agent that checks contractor invoices against work records and records the ap
 
 ## Status
 
-This describes an automation I built and ran in production for a former employer. This repository is a generic recreation of it:
+This describes an automation I built and ran in production for a former employer. This repository is a recreation of it:
 
 - It contains no code, data, ticket fields, rates or contractor information from that employer.
 - Names of statuses, rates and multipliers are configuration, not the original values.
